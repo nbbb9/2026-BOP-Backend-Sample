@@ -1,0 +1,39 @@
+#로컬 설정
+spring:
+  application:
+    name: BOPAPI
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/mydb
+    username: myuser
+    password: mypassword
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 2 # ???? ??
+      connection-timeout: 30000 # 30?
+      idle-timeout: 60000 # 1?
+      max-lifetime: 1800000 # 30?
+      connection-test-query: SELECT 1
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: test
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+---
+
+# Dev
+
+---
+
+# Prod
