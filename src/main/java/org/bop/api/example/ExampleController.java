@@ -15,7 +15,7 @@ public class ExampleController {
 
     private final ExampleService exampleService;
 
-    @GetMapping("/get")
+    @GetMapping("/get-single")
     public ApiResponse<ExampleResponse> getExample (
             @RequestParam String exId
     ){
@@ -36,6 +36,14 @@ public class ExampleController {
             @RequestBody ExampleRequest exampleRequest
     ) {
         exampleService.updateExample(exId, exampleRequest);
+        return ApiResponse.success();
+    }
+
+    @DeleteMapping("/soft-delete")
+    public ApiResponse softDeleteExample (
+            @RequestParam String exId
+    ) {
+        exampleService.softDeleteExample(exId);
         return ApiResponse.success();
     }
 

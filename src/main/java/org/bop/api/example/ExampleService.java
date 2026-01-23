@@ -28,6 +28,10 @@ public class ExampleService {
         Example example =  exampleRepository.findById(transId)
                 .orElseThrow(() -> new CustomException(ErrorCode.RESOURCE_NOT_FOUND));
 
+        if ( example.getIsDelete() ) {
+            throw new CustomException(ErrorCode.RESOURCE_NOT_FOUND);
+        }
+
         return ExampleResponse.toResponse(example);
     }
 
@@ -52,11 +56,27 @@ public class ExampleService {
     public void updateExample(String exId, ExampleRequest exampleRequest) {
         UUID transId = baseService.StringToUuid(exId);
 
+        // 조회 데이터 영속화
         Example example = exampleRepository.findById(transId)
                 .orElseThrow(() -> new CustomException(ErrorCode.RESOURCE_NOT_FOUND));
 
-        example.save(exampleRequest);
+        // Dirty Check의 대상
+        example.update(exampleRequest);
         // JPA의 영속성으로 exampleRepository.save(example)이 필요없이 자동으로 업데이트 수행
+    }
+
+    /**
+     * 삭제(Soft Delete)
+     * @param exId
+     */
+    @Transactional
+    public void softDeleteExample(String exId) {
+        UUID transId = baseService.StringToUuid(exId);
+
+        Example example = exampleRepository.findById(transId)
+                .orElseThrow(() -> new CustomException(ErrorCode.RESOURCE_NOT_FOUND));
+
+        example.softDelete();
     }
 
 }

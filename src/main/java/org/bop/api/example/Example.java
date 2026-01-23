@@ -40,16 +40,15 @@ public class Example extends BaseEntity {
         duplicationField(request);
         this.isDelete = false;
     }
-//
-//    public void update(UserRequest request, String encryptedPassword){
-//        duplicationField(request);
-//        this.password = encryptedPassword;
-//    }
-//
-//    public void delete(){
-//        this.isDelete = true;
-//    }
-//
+
+    public void update(ExampleRequest request){
+        duplicationField(request);
+    }
+
+    public void softDelete(){
+        this.isDelete = true;
+    }
+
     private void duplicationField(ExampleRequest request){
         this.name = request.name();
         this.email = request.email();
