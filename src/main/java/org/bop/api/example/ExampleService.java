@@ -23,7 +23,7 @@ public class ExampleService {
      * 리스트 조회
      * @return List<ExampleResponse>
      */
-    public List<ExampleResponse> getExamples () {
+    public List<ExampleResponse> getExamples() {
         return exampleRepository.findAllByIsDeleteFalse().stream()
                 .map(ExampleResponse::toResponse).toList();
 
@@ -38,7 +38,7 @@ public class ExampleService {
      * @param exId
      * @return ExampleResponse
      */
-    public ExampleResponse getExampleById (String exId) {
+    public ExampleResponse getExampleById(String exId) {
         UUID transId = baseService.StringToUuid(exId);
 
         Example example =  exampleRepository.findById(transId)
@@ -93,6 +93,23 @@ public class ExampleService {
                 .orElseThrow(() -> new CustomException(ErrorCode.RESOURCE_NOT_FOUND));
 
         example.softDelete();
+    }
+
+    /**
+     * 삭제(Hard Delete)
+     * @param exId
+     */
+    @Transactional
+    public void hardDeleteExample(String exId) {
+        UUID transId = baseService.StringToUuid(exId);
+
+        Example example = exampleRepository.findById(transId)
+                .orElseThrow(() -> new CustomException(ErrorCode.RESOURCE_NOT_FOUND));
+
+        exampleRepository.delete(example);
+
+        // 조회 과정 없이 바로 삭제하는 방법
+        // exampleRepository.deleteById(transId);
     }
 
 }

@@ -18,27 +18,27 @@ public class ExampleController {
     private final ExampleService exampleService;
 
     @GetMapping("/get-list")
-    public ApiResponse<List<ExampleResponse>> getExamples () {
+    public ApiResponse<List<ExampleResponse>> getExamples() {
         return ApiResponse.success(exampleService.getExamples());
     }
 
     @GetMapping("/get-single")
-    public ApiResponse<ExampleResponse> getExample (
+    public ApiResponse<ExampleResponse> getExample(
             @RequestParam String exId
     ){
         return ApiResponse.success(exampleService.getExampleById(exId));
     }
 
     @PostMapping("/post")
-    public ApiResponse postExample (
+    public ApiResponse postExample(
             @RequestBody ExampleRequest exampleRequest
-            ){
+    ){
         exampleService.createExample(exampleRequest);
         return ApiResponse.success();
     }
 
     @PutMapping("/put")
-    public ApiResponse putExample (
+    public ApiResponse putExample(
             @RequestParam String exId,
             @RequestBody ExampleRequest exampleRequest
     ) {
@@ -47,10 +47,18 @@ public class ExampleController {
     }
 
     @DeleteMapping("/soft-delete")
-    public ApiResponse softDeleteExample (
+    public ApiResponse softDeleteExample(
             @RequestParam String exId
     ) {
         exampleService.softDeleteExample(exId);
+        return ApiResponse.success();
+    }
+
+    @DeleteMapping("/hard-delete")
+    public ApiResponse hardDeleteExample(
+            @RequestParam String exId
+    ) {
+        exampleService.hardDeleteExample(exId);
         return ApiResponse.success();
     }
 
