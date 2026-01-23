@@ -11,6 +11,7 @@ import org.bop.api.example.dto.ExampleRequest;
 import org.hibernate.annotations.Comment;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
+import org.hibernate.annotations.SQLRestriction;
 
 @Table(name = "examples")
 @Entity
@@ -19,6 +20,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @AllArgsConstructor
 @DynamicInsert
 @DynamicUpdate
+@SQLRestriction("is_delete = false") // 해당 엔티티를 조회하는 모든 쿼리에 자동으로 'AND is_delete = false'를 적용
 public class Example extends BaseEntity {
 
     @Column(nullable = false)

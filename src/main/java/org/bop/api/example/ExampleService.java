@@ -8,6 +8,8 @@ import org.bop.api.example.dto.ExampleRequest;
 import org.bop.api.example.dto.ExampleResponse;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -18,11 +20,25 @@ public class ExampleService {
     private final BaseService baseService;
 
     /**
+     * 리스트 조회
+     * @return List<ExampleResponse>
+     */
+    public List<ExampleResponse> getExamples () {
+        return exampleRepository.findAllByIsDeleteFalse().stream()
+                .map(ExampleResponse::toResponse).toList();
+
+        // 데이터가 많을 경우 느려질 수 있음
+//        return exampleRepository.findAll().stream()
+//                .filter(ex -> !ex.getIsDelete()) // 삭제된것 필터링
+//                .map(ExampleResponse::toResponse).toList();
+    }
+
+    /**
      * 아이디를 통한 단건조회
      * @param exId
      * @return ExampleResponse
      */
-    public ExampleResponse getExampleById(String exId) {
+    public ExampleResponse getExampleById (String exId) {
         UUID transId = baseService.StringToUuid(exId);
 
         Example example =  exampleRepository.findById(transId)

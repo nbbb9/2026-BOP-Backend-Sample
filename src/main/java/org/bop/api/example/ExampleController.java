@@ -7,6 +7,8 @@ import org.bop.api.example.dto.ExampleRequest;
 import org.bop.api.example.dto.ExampleResponse;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Slf4j
 @RequestMapping("/v1/example")
 @RestController
@@ -14,6 +16,11 @@ import org.springframework.web.bind.annotation.*;
 public class ExampleController {
 
     private final ExampleService exampleService;
+
+    @GetMapping("/get-list")
+    public ApiResponse<List<ExampleResponse>> getExamples () {
+        return ApiResponse.success(exampleService.getExamples());
+    }
 
     @GetMapping("/get-single")
     public ApiResponse<ExampleResponse> getExample (
