@@ -34,13 +34,29 @@ public class ExampleService {
     /**
      * 등록
      * @param exampleRequest
-     * @return
+     * @return Example
      */
     @Transactional
-    public Example postExample(ExampleRequest exampleRequest) {
+    public Example createExample(ExampleRequest exampleRequest) {
         Example example = new Example();
         example.save(exampleRequest);
         return exampleRepository.save(example);
+    }
+
+    /**
+     * 수정
+     * @param exId
+     * @param exampleRequest
+     */
+    @Transactional
+    public void updateExample(String exId, ExampleRequest exampleRequest) {
+        UUID transId = baseService.StringToUuid(exId);
+
+        Example example = exampleRepository.findById(transId)
+                .orElseThrow(() -> new CustomException(ErrorCode.RESOURCE_NOT_FOUND));
+
+        example.save(exampleRequest);
+        // JPA의 영속성으로 exampleRepository.save(example)이 필요없이 자동으로 업데이트 수행
     }
 
 }

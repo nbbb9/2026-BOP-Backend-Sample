@@ -16,17 +16,26 @@ public class ExampleController {
     private final ExampleService exampleService;
 
     @GetMapping("/get")
-    public ApiResponse<ExampleResponse> getExampleData(
+    public ApiResponse<ExampleResponse> getExample (
             @RequestParam String exId
     ){
         return ApiResponse.success(exampleService.getExampleById(exId));
     }
 
     @PostMapping("/post")
-    public ApiResponse postExample(
+    public ApiResponse postExample (
             @RequestBody ExampleRequest exampleRequest
             ){
-        exampleService.postExample(exampleRequest);
+        exampleService.createExample(exampleRequest);
+        return ApiResponse.success();
+    }
+
+    @PutMapping("/put")
+    public ApiResponse putExample (
+            @RequestParam String exId,
+            @RequestBody ExampleRequest exampleRequest
+    ) {
+        exampleService.updateExample(exId, exampleRequest);
         return ApiResponse.success();
     }
 
