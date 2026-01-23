@@ -3,11 +3,9 @@ package org.bop.api.example;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.bop.api.base.response.ApiResponse;
+import org.bop.api.example.dto.ExampleRequest;
 import org.bop.api.example.dto.ExampleResponse;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @Slf4j
 @RequestMapping("/v1/example")
@@ -24,5 +22,12 @@ public class ExampleController {
         return ApiResponse.success(exampleService.getExampleById(exId));
     }
 
+    @PostMapping("/post")
+    public ApiResponse postExample(
+            @RequestBody ExampleRequest exampleRequest
+            ){
+        exampleService.postExample(exampleRequest);
+        return ApiResponse.success();
+    }
 
 }

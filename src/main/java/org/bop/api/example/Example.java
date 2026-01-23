@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.bop.api.base.entities.BaseEntity;
+import org.bop.api.example.dto.ExampleRequest;
 import org.hibernate.annotations.Comment;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
@@ -35,11 +36,10 @@ public class Example extends BaseEntity {
     @Column(name = "is_delete", nullable = false, columnDefinition = "boolean default false")
     private Boolean isDelete;
 
-//    public void save(UserRequest request, String encryptedPassword){
-//        duplicationField(request);
-//        this.password = encryptedPassword;
-//        this.isDelete = false;
-//    }
+    public void save(ExampleRequest request){
+        duplicationField(request);
+        this.isDelete = false;
+    }
 //
 //    public void update(UserRequest request, String encryptedPassword){
 //        duplicationField(request);
@@ -50,9 +50,10 @@ public class Example extends BaseEntity {
 //        this.isDelete = true;
 //    }
 //
-//    private void duplicationField(UserRequest request){
-//        this.name = request.name();
-//        this.email = request.email();
-//    }
+    private void duplicationField(ExampleRequest request){
+        this.name = request.name();
+        this.email = request.email();
+        this.password = request.password();
+    }
 
 }
