@@ -26,7 +26,7 @@ spring:
 
 springdoc:
   swagger-ui:
-    path: /swagger-ui.html
+    path: /docs
   api-docs:
     path: /v3/api-docs
 
